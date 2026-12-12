@@ -82,7 +82,7 @@ export const DOCS: Record<RefKey, DocInfo> = {
     ],
     cautions: [
       'Presupone objetivos macro y flashes que no están en tu inventario: en PhotoLab se adapta como close-up con tus objetivos.',
-      'Contiene promoción de Luminar Neo; verifica disponibilidad de funciones en tu versión.'
+      'Contiene promoción de Luminar Neo (hoy Skylum lo llama simplemente Luminar); verifica qué funciones tiene tu versión.'
     ]
   },
   cheats: {

@@ -2,7 +2,7 @@
 
 Academia interactiva y asistente de campo personalizado para **Sony α7C II**, **Sigma 24-70mm F2.8 DG DN II | Art** y **Viltrox AF 35mm F1.8 EVO II**. PWA en React + TypeScript + Vite, lista para GitHub Pages y uso sin conexión.
 
-> Estado: **Fase 1 (Core Platform)** completa · **Fase 2 en curso**: Exposure Lab disponible. Lo pendiente aparece en la app como “Próximamente” y en `src/data/roadmap.ts`.
+> Estado: **Fase 1 (Core Platform)** completa · **Fase 2 en curso**: Exposure Lab y Lens Lab disponibles. Lo pendiente aparece en la app como “Próximamente” y en `src/data/roadmap.ts`.
 
 ## Qué incluye la Fase 1
 
@@ -28,12 +28,22 @@ Ruta `#/lab`. Escena simulada en canvas (playa, atardecer, perro en el parque, i
 - **Guided Experiment:** 4 retos verificados automáticamente (desenfocar sin sobreexponer, congelar un perro, atardecer sin quemar el cielo, menos ruido sin imagen movida). Las pruebas comprueban que cada uno empieza sin resolver y tiene solución con tu equipo.
 - Etiquetado siempre como **simulación educativa**, no medición óptica.
 
+## Lens Lab (Fase 2)
+
+Ruta `#/lenses`. Escenas con proyección estenopeica real (persona de 1,70 m, palmeras de 9 m, cámara a 1,5 m):
+
+- **Focales y perspectiva:** 24/28/35/50/70 mm en dos modos, misma posición (solo recorta, con recuadro de la siguiente focal) y mismo tamaño de sujeto (la cámara se aleja y aparece la “compresión”).
+- **Tus objetivos:** ficha comparada, los dos a 35 mm cara a cara y “¿cuál me llevo?” calculado por el motor del asistente.
+- **Calculadora DOF / FOV:** zona nítida, hiperfocal, ángulos, tamaño de escena y desenfoque, con supuestos explícitos (CoC 0,03 / 0,02 mm).
+- **Full Frame vs APS-C:** encuadre ×1,5, exposición igual, profundidad equivalente y megapíxeles del recorte.
+- **Objetivo hipotético:** teleobjetivos genéricos (85, 70-200, 100-400, 200-600) comparados con tu focal máxima.
+
 ## Instalación y desarrollo
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 46 pruebas: exposición, óptica, motor, contenido y Exposure Lab
+npm test           # 54 pruebas: exposición, óptica, motor, contenido y Exposure Lab
 npm run build      # genera dist/ (incluye sw.js y manifest)
 npm run preview    # sirve dist/ en http://localhost:4173
 ```

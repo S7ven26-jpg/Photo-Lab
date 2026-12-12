@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, ExternalLink, FlaskConical, Grid3x3, Lightbulb, Lock, Sun } from 'lucide-react';
+import { BookOpen, ExternalLink, FlaskConical, Focus, Grid3x3, Lightbulb, Lock, Sun } from 'lucide-react';
 import { COMPOSITION_FEATURED } from '../data/content';
 import { DOCS, MENU_PATHS, OFFICIAL } from '../data/sources';
 import { ROADMAP } from '../data/roadmap';
@@ -12,9 +12,10 @@ export function Learn() {
   const phase2 = ROADMAP.filter((r) => r.phase === 2);
   return (
     <div>
-      <PageHeader eyebrow="Learn" title="Aprender" lead="La Fase 2 está en marcha: el Exposure Lab ya está disponible. El resto de la Academia llegará por partes." />
+      <PageHeader eyebrow="Learn" title="Aprender" lead="La Fase 2 está en marcha: el Exposure Lab y el Lens Lab ya están disponibles. El resto de la Academia llegará por partes." />
       <div className="grid g2">
         <a className="card card-link" href={href('/lab')}><FlaskConical size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Exposure Lab</h3><p className="muted">Simulador de exposición con histograma y 4 experimentos guiados.</p></a>
+        <a className="card card-link" href={href('/lenses')}><Focus size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Lens Lab</h3><p className="muted">Focales y perspectiva, tus objetivos cara a cara, DOF/FOV, APS-C y objetivo hipotético.</p></a>
         <a className="card card-link" href={href('/sony')}><Lock size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Mapa de menús de la α7C II</h3><p className="muted">Rutas verificadas en el Help Guide oficial y cómo guardar configuraciones.</p></a>
         <a className="card card-link" href={href('/composition')}><Grid3x3 size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Composición esencial</h3><p className="muted">8 técnicas con superposición activable.</p></a>
         <a className="card card-link" href={href('/scenarios')}><Sun size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Aprender por escenario</h3><p className="muted">Cada escenario explica el porqué de cada ajuste.</p></a>

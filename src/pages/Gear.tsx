@@ -259,6 +259,16 @@ export default function Gear() {
           ))}
         </div>
       )}
+      <div className="section"><h2 className="h2">Software de edición</h2></div>
+      <div className="card grid g2">
+        <label className="field">Programa
+          <input className="input" value={data.software.name} onChange={(e) => update((d) => ({ ...d, software: { ...d.software, name: e.target.value } }))} />
+        </label>
+        <label className="field">Versión (Luminar → Acerca de)
+          <input className="input" value={data.software.version} placeholder="p. ej. 1.29" onChange={(e) => update((d) => ({ ...d, software: { ...d.software, version: e.target.value } }))} />
+        </label>
+        <p className="faint" style={{ gridColumn: '1 / -1' }}>Las recetas del Editing Studio (Fase 3) usarán los nombres de herramientas de esta versión.</p>
+      </div>
       {toast}
     </div>
   );

@@ -33,6 +33,7 @@ export interface AppData {
   history: HistoryEntry[];
   challenges: Record<string, ChallengeState>;
   lastField?: FieldInput;
+  software: { name: string; version: string };
 }
 
 export type Theme = 'dark' | 'light';
@@ -44,7 +45,8 @@ const EMPTY: AppData = {
   favorites: [],
   savedPlans: [],
   history: [],
-  challenges: {}
+  challenges: {},
+  software: { name: 'Luminar (Skylum)', version: '' }
 };
 
 interface Ctx {
@@ -79,7 +81,8 @@ export function validateAppData(raw: unknown): AppData | null {
     favorites: Array.isArray(d.favorites) ? d.favorites : [],
     savedPlans: Array.isArray(d.savedPlans) ? d.savedPlans : [],
     history: Array.isArray(d.history) ? d.history : [],
-    challenges: d.challenges && typeof d.challenges === 'object' ? d.challenges : {}
+    challenges: d.challenges && typeof d.challenges === 'object' ? d.challenges : {},
+    software: d.software && typeof d.software.name === 'string' ? d.software : EMPTY.software
   } as AppData;
 }
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import {
-  Aperture, BookOpen, FlaskConical, Camera, Compass, Grid3x3, Home, LayoutList, Library, Moon, ScrollText, Sun, User, Zap
+  Aperture, BookOpen, FlaskConical, Focus, Camera, Compass, Grid3x3, Home, LayoutList, Library, Moon, ScrollText, Sun, User, Zap
 } from 'lucide-react';
 import { href } from '../router';
 import { useApp } from '../store/AppStore';
@@ -36,6 +36,7 @@ const SIDE: { group: string; items: NavItem[] }[] = [
     group: 'Aprender',
     items: [
       { to: '/lab', label: 'Exposure Lab', icon: <FlaskConical size={I} />, match: (p) => p.startsWith('/lab') },
+      { to: '/lenses', label: 'Lens Lab', icon: <Focus size={I} />, match: (p) => p.startsWith('/lenses') },
       { to: '/sony', label: 'Mapa de menús Sony', icon: <Aperture size={I} />, match: (p) => p.startsWith('/sony') },
       { to: '/learn', label: 'Academia', icon: <BookOpen size={I} />, match: (p) => p.startsWith('/learn'), soon: true }
     ]
@@ -53,7 +54,7 @@ const SIDE: { group: string; items: NavItem[] }[] = [
 
 const BOTTOM: NavItem[] = [
   { to: '/', label: 'Home', icon: <Home size={22} />, match: (p) => p === '/' },
-  { to: '/learn', label: 'Learn', icon: <BookOpen size={22} />, match: (p) => ['/learn', '/lab', '/sony', '/composition', '/roadmap', '/sources'].some((x) => p.startsWith(x)) },
+  { to: '/learn', label: 'Learn', icon: <BookOpen size={22} />, match: (p) => ['/learn', '/lab', '/lenses', '/sony', '/composition', '/roadmap', '/sources'].some((x) => p.startsWith(x)) },
   { to: '/field', label: 'Field', icon: <Zap size={22} />, match: (p) => p.startsWith('/field') },
   { to: '/explore', label: 'Explore', icon: <Compass size={22} />, match: (p) => ['/explore', '/scenario', '/sheets'].some((x) => p.startsWith(x)) },
   { to: '/profile', label: 'Profile', icon: <User size={22} />, match: (p) => p.startsWith('/profile') || p.startsWith('/gear') }

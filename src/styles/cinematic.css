@@ -274,3 +274,8 @@ header.fade-in .eyebrow::before { content: '● '; color: var(--accent); }
 }
 [data-theme='light'] .ch-content .lead { color: #fff3fb; }
 [data-theme='light'] .ch-content .eyebrow { color: #9ff3ff; }
+
+/* Lens Lab */
+.lens-view { width: 100%; height: auto; display: block; background: #000; }
+.lens-card .lab-metrics { margin-top: 6px; }
+.card table.simple td:first-child { color: var(--text-2); }
