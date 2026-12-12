@@ -44,7 +44,7 @@ export function ScenariosPage({ route }: { route: Route }) {
         </div>
       </div>
       <p className="faint" aria-live="polite">{list.length} resultados</p>
-      <div className="grid g3" style={{ marginTop: 8 }}>{list.map((s) => <ScenarioCard key={s.id} s={s} />)}</div>
+      <div className="grid g3 stagger" style={{ marginTop: 8 }}>{list.map((s) => <ScenarioCard key={s.id} s={s} />)}</div>
       {list.length === 0 && <div className="empty">Ningún escenario coincide. Prueba con otra palabra.</div>}
     </div>
   );

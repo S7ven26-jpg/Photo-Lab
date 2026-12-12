@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import {
   Aperture, BookOpen, FlaskConical, Camera, Compass, Grid3x3, Home, LayoutList, Library, Moon, ScrollText, Sun, User, Zap
@@ -83,7 +84,40 @@ export function ThemeToggle() {
   );
 }
 
+/** Inclinación 3D de tarjetas con ratón (no en táctil ni con movimiento reducido). */
+function useTilt() {
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cur: HTMLElement | null = null;
+    const reset = (el: HTMLElement) => {
+      el.classList.remove('tilting');
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    };
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.('.card-link, .tilt') as HTMLElement | null;
+      if (cur && cur !== el) reset(cur);
+      cur = el;
+      if (!el) return;
+      const b = el.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width - 0.5;
+      const y = (e.clientY - b.top) / b.height - 0.5;
+      el.classList.add('tilting');
+      el.style.setProperty('--rx', (x * 7).toFixed(2));
+      el.style.setProperty('--ry', (-y * 6).toFixed(2));
+    };
+    const onOut = () => { if (cur) reset(cur); cur = null; };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onOut);
+    return () => {
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onOut);
+    };
+  }, []);
+}
+
 export default function Layout({ path, children }: { path: string; children: ReactNode }) {
+  useTilt();
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Navegación principal">
@@ -120,7 +154,7 @@ export default function Layout({ path, children }: { path: string; children: Rea
             <ThemeToggle />
           </div>
         </div>
-        {children}
+        <div className="page" key={path}>{children}</div>
       </main>
       <nav className="bottomnav" aria-label="Navegación inferior">
         {BOTTOM.map((it) => (

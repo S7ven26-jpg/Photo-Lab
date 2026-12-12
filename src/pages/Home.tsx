@@ -3,6 +3,7 @@ import { useApp } from '../store/AppStore';
 import { SCENARIOS } from '../data/scenarios';
 import { COMPOSITION_FEATURED, MINI_CHALLENGES, TIPS } from '../data/content';
 import SceneArt from '../components/SceneArt';
+import CityHero from '../components/CityHero';
 import { Overlay, ScenarioCard } from '../components/ui';
 import { href } from '../router';
 import { shortLensLabel } from '../engine/lens';
@@ -41,20 +42,17 @@ export default function Home() {
 
   return (
     <div>
-      <section className="hero fade-in">
-        <SceneArt kind={h >= 16 && h < 20 ? 'sunset' : h < 10 ? 'sunrise' : h >= 20 ? 'blue' : 'golden'} className="bg" />
-        <div className="hero-body">
-          <div className="eyebrow" style={{ color: '#ffcf6e' }}>{greeting(h)}</div>
-          <h1 className="display" style={{ marginTop: 6 }}>Aprende a ver como fotógrafo.</h1>
-          <p className="lead" style={{ marginTop: 8 }}>Tu academia y asistente de campo para la {cam ? `${cam.brand} ${cam.model}` : 'cámara'} y tus objetivos.</p>
-          <a className="hero-cta" href={href('/field')}>
-            <span>What do you want to photograph today?</span>
-            <span className="arrow"><ArrowRight size={18} /></span>
-          </a>
-        </div>
-      </section>
+      <CityHero>
+        <div className="eyebrow">{greeting(h)} · PhotoLab presenta</div>
+        <h1 className="display neon" style={{ marginTop: 8, maxWidth: '12ch' }}>Aprende a ver como fotógrafo</h1>
+        <p className="lead" style={{ marginTop: 10 }}>Tu academia y asistente de campo para la {cam ? `${cam.brand} ${cam.model}` : 'cámara'}. Suroeste de Florida, de la hora dorada a las luces de la ciudad.</p>
+        <a className="hero-cta" href={href('/field')}>
+          <span>What do you want to photograph today?</span>
+          <span className="arrow"><ArrowRight size={18} /></span>
+        </a>
+      </CityHero>
 
-      <div className="grid g3" style={{ marginTop: 16 }}>
+      <div className="grid g3 stagger" style={{ marginTop: 16 }}>
         <div className="card">
           <div className="row" style={{ color: 'var(--accent)' }}><Target size={18} /><span className="eyebrow">Tu progreso</span></div>
           <div className="row" style={{ marginTop: 10, gap: 18 }}>
@@ -68,7 +66,7 @@ export default function Home() {
 
         <div className="card">
           <div className="row" style={{ color: 'var(--accent)' }}><Lightbulb size={18} /><span className="eyebrow">Consejo del día · {tip.topic}</span></div>
-          <p style={{ marginTop: 10, fontSize: 16.5, fontFamily: 'var(--serif)' }}>{tip.text}</p>
+          <p style={{ marginTop: 10, fontSize: 17, fontWeight: 500, lineHeight: 1.45 }}>{tip.text}</p>
         </div>
 
         <a className="card card-link" href={href('/profile?tab=challenges')}>
@@ -101,9 +99,9 @@ export default function Home() {
       </div>
 
       <div className="section"><h2 className="h2">Inspiración</h2><a href={href('/explore')}>Explorar</a></div>
-      <div className="grid g3">{inspiration.map((s) => <ScenarioCard key={s.id} s={s} />)}</div>
+      <div className="grid g3 stagger">{inspiration.map((s) => <ScenarioCard key={s.id} s={s} />)}</div>
 
-      <div className="grid g3" style={{ marginTop: 16 }}>
+      <div className="grid g3 stagger" style={{ marginTop: 16 }}>
         <div className="card">
           <div className="row" style={{ color: 'var(--accent)' }}><TrendingUp size={18} /><span className="eyebrow">Últimas tendencias verificadas</span></div>
           <p className="muted" style={{ marginTop: 10, fontSize: 14.5 }}>

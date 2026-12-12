@@ -110,7 +110,7 @@ export function Composition() {
         lead="Las reglas son herramientas expresivas, no leyes. Activa las guías para ver la estructura y desactívalas para mirar la imagen sin ellas."
         actions={<button className="btn small" aria-pressed={guides} onClick={() => setGuides(!guides)}>{guides ? 'Ocultar guías' : 'Mostrar guías'}</button>}
       />
-      <div className="grid g2">
+      <div className="grid g2 stagger">
         {COMPOSITION_FEATURED.map((c) => (
           <div key={c.id} className="card pad-0">
             <div className="overlay-wrap" style={{ borderRadius: 0 }}>

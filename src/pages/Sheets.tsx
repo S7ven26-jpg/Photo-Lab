@@ -174,7 +174,7 @@ export default function Sheets() {
         </div>
       </div>
       <p className="faint no-print" aria-live="polite">{list.length} fichas · “Imprimir / PDF” abre el diálogo del navegador, donde puedes elegir “Guardar como PDF”.</p>
-      <div className="sheet-grid" style={{ marginTop: 8 }}>{list.map((sh) => <SheetCard key={sh.s.id} sh={sh} />)}</div>
+      <div className="sheet-grid stagger" style={{ marginTop: 8 }}>{list.map((sh) => <SheetCard key={sh.s.id} sh={sh} />)}</div>
       {list.length === 0 && <div className="empty">No hay fichas con esos filtros.</div>}
       {quick !== null && <QuickField items={list} start={quick} onClose={() => setQuick(null)} />}
     </div>
