@@ -2,7 +2,7 @@
 
 Academia interactiva y asistente de campo personalizado para **Sony α7C II**, **Sigma 24-70mm F2.8 DG DN II | Art** y **Viltrox AF 35mm F1.8 EVO II**. PWA en React + TypeScript + Vite, lista para GitHub Pages y uso sin conexión.
 
-> Estado: **Fase 1 (Core Platform)** completa. Las fases 2–4 aparecen en la app como “Próximamente” y en `src/data/roadmap.ts`.
+> Estado: **Fase 1 (Core Platform)** completa · **Fase 2 en curso**: Exposure Lab disponible. Lo pendiente aparece en la app como “Próximamente” y en `src/data/roadmap.ts`.
 
 ## Qué incluye la Fase 1
 
@@ -19,12 +19,21 @@ Academia interactiva y asistente de campo personalizado para **Sony α7C II**, *
 | PWA con Service Worker (funciona sin conexión tras la primera carga) | ✅ |
 | Vista previa verificada: mapa de menús Sony, 8 técnicas de composición, 5 mini‑retos | ✅ |
 
+## Exposure Lab (Fase 2)
+
+Ruta `#/lab`. Escena simulada en canvas (playa, atardecer, perro en el parque, interior) que reacciona a apertura, velocidad, ISO, focal, distancia al sujeto y al fondo, movimiento, luz y balance de blancos, con histograma RGB/luma calculado de los píxeles reales.
+
+- **Modos:** M, A, S y M + ISO AUTO; la cámara calcula el valor que le corresponde y avisa si se sale de rango (1/4000 mecánico, 1/8000 electrónico, aperturas del objetivo, ISO AUTO ≤ 12800).
+- **Modelo:** EV100 de la escena; el ruido depende de la luz *capturada* (ruido de disparo ≈ 1/√fotones), no del número ISO; desenfoque de fondo con disco de lente delgada; movimiento del sujeto en mm sobre el sensor; trepidación con 3 pasos prácticos de estabilizador; recorte de altas luces por zonas tonales.
+- **Guided Experiment:** 4 retos verificados automáticamente (desenfocar sin sobreexponer, congelar un perro, atardecer sin quemar el cielo, menos ruido sin imagen movida). Las pruebas comprueban que cada uno empieza sin resolver y tiene solución con tu equipo.
+- Etiquetado siempre como **simulación educativa**, no medición óptica.
+
 ## Instalación y desarrollo
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 30 pruebas: matemática de exposición, óptica, motor y contenido
+npm test           # 46 pruebas: exposición, óptica, motor, contenido y Exposure Lab
 npm run build      # genera dist/ (incluye sw.js y manifest)
 npm run preview    # sirve dist/ en http://localhost:4173
 ```
@@ -47,7 +56,7 @@ src/
   types/        gear.ts · field.ts · content.ts       → esquemas de datos tipados
   data/         gear-catalog.ts (specs verificadas) · scenarios.ts (59) · content.ts (consejos,
                 composición, mini‑retos) · sources.ts (PDFs, docs oficiales, rutas de menú) · roadmap.ts
-  engine/       exposure.ts (EV, ISO, DOF, hiperfocal, FOV) · lens.ts (selección de objetivo)
+  engine/       exposure.ts (EV, ISO, DOF, hiperfocal, FOV) · lens.ts (selección de objetivo) · simulate.ts (Exposure Lab)
                 field.ts (reglas del asistente) · labels.ts
   store/        db.ts (IndexedDB/localStorage) · AppStore.tsx (estado + persistencia)
   components/   Layout · FieldPlanView · SceneArt (ilustraciones SVG) · ui

@@ -8,7 +8,6 @@ export interface RoadmapItem {
 export const ROADMAP: RoadmapItem[] = [
   { module: 'Photography Academy', phase: 2, summary: '3 niveles con lecciones de 11 partes, modo básico/avanzado y mini evaluaciones.' },
   { module: 'Master Your Sony', phase: 2, summary: 'Tutoriales visuales por función con rutas verificadas del Help Guide y configuraciones para Camera Set. Memory. (Ya disponible: mapa de menús verificado.)' },
-  { module: 'Exposure Lab', phase: 2, summary: 'Simulador con escena reactiva, histograma vinculado, modo libre y experimentos guiados.' },
   { module: 'Lens Lab', phase: 2, summary: 'Comparador 24/28/35/50/70 mm, perspectiva con cámara fija y con sujeto del mismo tamaño, FF vs APS-C.' },
   { module: 'Composition Studio', phase: 2, summary: '30+ técnicas con superposiciones y herramienta para cargar tus fotos y probar recortes. (Ya disponible: 8 técnicas destacadas.)' },
   { module: 'Lighting & Color Lab', phase: 2, summary: 'Simulador de dirección, intensidad y temperatura de luz con diagramas cenitales.' },

@@ -9,6 +9,7 @@ import Sheets from './pages/Sheets';
 import { Explore, ScenarioDetail, ScenariosPage } from './pages/Scenarios';
 import { Composition, Learn, NotFound, Roadmap, SonyMap, SourcesPage } from './pages/Misc';
 import UpdatePrompt from './components/UpdatePrompt';
+import ExposureLab from './pages/ExposureLab';
 
 function Routes() {
   const route = useRoute();
@@ -24,6 +25,7 @@ function Routes() {
     case 'gear': page = <Gear />; break;
     case 'profile': page = <Profile route={route} />; break;
     case 'learn': page = <Learn />; break;
+    case 'lab': page = <ExposureLab />; break;
     case 'sony': page = <SonyMap />; break;
     case 'composition': page = <Composition />; break;
     case 'sources': page = <SourcesPage />; break;

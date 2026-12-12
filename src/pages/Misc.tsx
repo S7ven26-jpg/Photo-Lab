@@ -12,8 +12,9 @@ export function Learn() {
   const phase2 = ROADMAP.filter((r) => r.phase === 2);
   return (
     <div>
-      <PageHeader eyebrow="Learn" title="Aprender" lead="La Academia completa llega en la Fase 2. Mientras tanto, esto ya está disponible y verificado." />
-      <div className="grid g3">
+      <PageHeader eyebrow="Learn" title="Aprender" lead="La Fase 2 está en marcha: el Exposure Lab ya está disponible. El resto de la Academia llegará por partes." />
+      <div className="grid g2">
+        <a className="card card-link" href={href('/lab')}><FlaskConical size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Exposure Lab</h3><p className="muted">Simulador de exposición con histograma y 4 experimentos guiados.</p></a>
         <a className="card card-link" href={href('/sony')}><Lock size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Mapa de menús de la α7C II</h3><p className="muted">Rutas verificadas en el Help Guide oficial y cómo guardar configuraciones.</p></a>
         <a className="card card-link" href={href('/composition')}><Grid3x3 size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Composición esencial</h3><p className="muted">8 técnicas con superposición activable.</p></a>
         <a className="card card-link" href={href('/scenarios')}><Sun size={20} color="var(--accent)" /><h3 className="h3" style={{ marginTop: 8 }}>Aprender por escenario</h3><p className="muted">Cada escenario explica el porqué de cada ajuste.</p></a>
